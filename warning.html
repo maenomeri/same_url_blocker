@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>タブの同時起動がブロックされました</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: linear-gradient(135deg, #fff8e1 0%, #ffe0e0 100%);
+      padding: 0;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #202124;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+      padding: 40px 44px;
+      max-width: 560px;
+      width: calc(100% - 32px);
+      text-align: center;
+    }
+    .icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      background: #fce8e6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+    h1 {
+      color: #c5221f;
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .lead {
+      color: #3c4043;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0 0 24px;
+    }
+    .info-row {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+    .info-row .label {
+      font-size: 12px;
+      color: #5f6368;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .info-row .value {
+      background: #f1f3f4;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-family: "SF Mono", Consolas, "Courier New", monospace;
+      font-size: 13px;
+      word-break: break-all;
+      color: #3c4043;
+    }
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+    }
+    button:active { transform: translateY(1px); }
+    .btn-primary {
+      background: #1a73e8;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1765cc; }
+    .btn-secondary {
+      background: #fff;
+      color: #3c4043;
+      border: 1px solid #dadce0;
+    }
+    .btn-secondary:hover { background: #f1f3f4; }
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #80868b;
+    }
+    .lang-toggle {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid #dadce0;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #5f6368;
+      transition: background 0.15s, color 0.15s;
+      letter-spacing: 0.05em;
+    }
+    .lang-toggle:hover { background: #e8f0fe; color: #1a73e8; border-color: #1a73e8; }
+    .card { position: relative; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <button class="lang-toggle" id="lang-toggle">EN</button>
+    <div class="icon">⚠️</div>
+    <h1 data-i18n="heading">異なる登録ドメインは同時に開けません</h1>
+    <p class="lead" data-i18n="lead">
+      登録ドメイン同士は「同時に別のタブで共存させない」設定になっています。<br>
+      既存のタブを閉じてから再度このページを開いてください。
+    </p>
+
+    <div class="info-row">
+      <div class="label" data-i18n="labelBlockedDomain">開こうとしていた登録ドメイン</div>
+      <div class="value" id="domain">-</div>
+    </div>
+    <div class="info-row">
+      <div class="label" data-i18n="labelBlockedUrl">開こうとしていた URL</div>
+      <div class="value" id="blocked-url">-</div>
+    </div>
+    <div class="info-row">
+      <div class="label" data-i18n="labelExistingDomain">既に開かれている登録ドメイン</div>
+      <div class="value" id="existing-domain">-</div>
+    </div>
+    <div class="info-row">
+      <div class="label" data-i18n="labelExistingUrl">既に開かれているタブの URL</div>
+      <div class="value" id="existing-url">-</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="goto-existing" data-i18n="gotoExisting">既存のタブへ移動</button>
+      <button class="btn-secondary" id="close-tab" data-i18n="closeTab">このタブを閉じる</button>
+    </div>
+
+    <div class="footer" data-i18n="footer">タブ重複ブロッカー</div>
+  </div>
+  <script src="warning.js"></script>
+</body>
+</html>
